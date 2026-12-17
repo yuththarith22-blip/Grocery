@@ -45,3 +45,14 @@
 2026-12-17 06:02:27.730: [INFO] OnPrimaryAccountChanged PrimaryAccountChangeEvent::Type::kSet
 2026-12-17 06:02:36.435: [INFO] Sync initialization duration: 12003ms
 2026-12-17 06:02:59.907: [INFO] BookmarksSnapshot Shutdown total=5 bar=4 other=1 mobile=0 showBar=0 showBarNTP=1
+2026-12-17 06:11:42.374: [INFO] CurrentProfilePath: C:\Users\RNC\AppData\Local\Temp\flutter_tools.1a62ce33\flutter_tools_chrome_device.7ecd827b\Default
+2026-12-17 06:11:42.374: [INFO] Profiles total count: 1
+2026-12-17 06:11:42.374: [INFO] Profile: name=Profile 1 path=C:\Users\RNC\AppData\Local\Temp\flutter_tools.1a62ce33\flutter_tools_chrome_device.7ecd827b\Default lastActive=null
+2026-12-17 06:11:42.374: [INFO] LastUsedProfileDir: C:\Users\RNC\AppData\Local\Temp\flutter_tools.1a62ce33\flutter_tools_chrome_device.7ecd827b\Default
+2026-12-17 06:11:42.374: [INFO] VisibilityChanged: 0
+2026-12-17 06:11:42.658: [INFO] OnDoneLoading sync enabled: 1
+2026-12-17 06:11:42.658: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-17 06:11:42.658: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-17 06:11:42.658: [INFO] BookmarksSnapshot Startup total=5 bar=4 other=1 mobile=0 showBar=0 showBarNTP=1
+2026-12-17 06:11:53.519: [INFO] Sync initialization duration: 1318ms
+2026-12-17 06:12:25.252: [INFO] BookmarksSnapshot Shutdown total=5 bar=4 other=1 mobile=0 showBar=0 showBarNTP=1

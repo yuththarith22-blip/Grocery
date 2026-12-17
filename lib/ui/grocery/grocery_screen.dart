@@ -10,57 +10,71 @@ class GroceryScreen extends StatefulWidget {
   final GroceryService groceryService;
 
   @override
-  State<GroceryScreen> createState() => _GroceryScreenState();
+  State<GroceryScreen> createState() {
+    return _GroceryScreenState();
+  }
 }
 
 class _GroceryScreenState extends State<GroceryScreen> {
-  // Open the form. When it closes, run the code inside .then
-  void onCreateGrocery() {
-    showModalBottomSheet<Grocery>(
+  // Task 1.3 + Part 3
+  Future<void> onCreateGrocery() async {
+    // Open the form in a modal bottom sheet and wait for its result
+    final Grocery? newGrocery = await showModalBottomSheet<Grocery>(
       isScrollControlled: true,
       context: context,
       builder: (context) => const GroceryForm(),
-    ).then((newGrocery) {
-      // newGrocery is null if the user cancelled
-      if (newGrocery != null) {
-        setState(() {
-          widget.groceryService.addGrocery(newGrocery);
-        });
-      }
+    );
+
+    // null => the user cancelled
+    if (newGrocery == null) return;
+
+    // Add it with the service, then refresh the screen
+    setState(() {
+      widget.groceryService.addGrocery(newGrocery);
     });
   }
 
-  // Remove a grocery from the list
+  // Task 4.1
   void onRemoveGrocery(Grocery grocery) {
     setState(() {
       widget.groceryService.removeGrocery(grocery.id);
     });
   }
 
+  Widget get content {
+    Widget content = const Center(child: Text('No items added yet.'));
+
+    List<Grocery> allGrocery = widget.groceryService.groceries;
+    if (allGrocery.isNotEmpty) {
+      content = ListView.builder(
+        itemCount: allGrocery.length,
+        itemBuilder: (context, index) {
+          Grocery grocery = allGrocery[index];
+
+          // Task 4.2 : swipe to remove.
+          // The key is the grocery id (NOT the index): ids stay attached to
+          // their item when the list changes, indexes do not.
+          return Dismissible(
+            key: Key(grocery.id),
+            onDismissed: (direction) => onRemoveGrocery(grocery),
+            child: GroceryTile(grocery: grocery),
+          );
+        },
+      );
+    }
+    return content;
+  }
+
   @override
   Widget build(BuildContext context) {
-    final groceries = widget.groceryService.groceries;
-
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Your Groceries'),
         actions: [
           IconButton(onPressed: onCreateGrocery, icon: const Icon(Icons.add)),
         ],
+        title: const Text('Your Groceries'),
       ),
-      body: groceries.isEmpty
-          ? const Center(child: Text('No items added yet.'))
-          : ListView.builder(
-              itemCount: groceries.length,
-              itemBuilder: (context, index) {
-                final grocery = groceries[index];
-                return Dismissible(
-                  key: Key(grocery.id),
-                  onDismissed: (direction) => onRemoveGrocery(grocery),
-                  child: GroceryTile(grocery: grocery),
-                );
-              },
-            ),
+      body: content,
     );
   }
 }
