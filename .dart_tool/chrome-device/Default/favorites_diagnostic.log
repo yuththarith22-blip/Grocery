@@ -21,3 +21,27 @@
 2026-12-14 04:58:54.472: [INFO] BookmarkNodeAdded, ABU: 0
 2026-12-14 04:58:58.306: [INFO] Sync initialization duration: 6599ms
 2026-12-14 04:59:27.485: [INFO] BookmarksSnapshot Shutdown total=5 bar=4 other=1 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 09:31:21.655: [INFO] CurrentProfilePath: C:\Users\RNC\AppData\Local\Temp\flutter_tools.c3a781f7\flutter_tools_chrome_device.4d15d06a\Default
+2026-12-16 09:31:21.655: [INFO] Profiles total count: 1
+2026-12-16 09:31:21.655: [INFO] Profile: name=Profile 1 path=C:\Users\RNC\AppData\Local\Temp\flutter_tools.c3a781f7\flutter_tools_chrome_device.4d15d06a\Default lastActive=null
+2026-12-16 09:31:21.655: [INFO] LastUsedProfileDir: C:\Users\RNC\AppData\Local\Temp\flutter_tools.c3a781f7\flutter_tools_chrome_device.4d15d06a\Default
+2026-12-16 09:31:21.655: [INFO] VisibilityChanged: 0
+2026-12-16 09:31:21.906: [INFO] OnDoneLoading sync enabled: 1
+2026-12-16 09:31:21.906: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-16 09:31:21.906: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-16 09:31:21.906: [INFO] BookmarksSnapshot Startup total=5 bar=4 other=1 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 09:31:33.482: [INFO] Sync initialization duration: 1892ms
+2026-12-16 09:32:10.910: [INFO] BookmarksSnapshot Shutdown total=5 bar=4 other=1 mobile=0 showBar=0 showBarNTP=1
+2026-12-17 06:02:24.189: [INFO] CurrentProfilePath: C:\Users\RNC\AppData\Local\Temp\flutter_tools.5997b4ee\flutter_tools_chrome_device.9040077c\Default
+2026-12-17 06:02:24.189: [INFO] Profiles total count: 1
+2026-12-17 06:02:24.189: [INFO] Profile: name=Profile 1 path=C:\Users\RNC\AppData\Local\Temp\flutter_tools.5997b4ee\flutter_tools_chrome_device.9040077c\Default lastActive=null
+2026-12-17 06:02:24.189: [INFO] LastUsedProfileDir: C:\Users\RNC\AppData\Local\Temp\flutter_tools.5997b4ee\flutter_tools_chrome_device.9040077c\Default
+2026-12-17 06:02:24.189: [INFO] VisibilityChanged: 0
+2026-12-17 06:02:24.437: [INFO] OnDoneLoading sync enabled: 0
+2026-12-17 06:02:24.437: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-17 06:02:24.437: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-17 06:02:24.437: [INFO] BookmarksSnapshot Startup total=5 bar=4 other=1 mobile=0 showBar=0 showBarNTP=1
+2026-12-17 06:02:27.730: [INFO] Primary account changed.
+2026-12-17 06:02:27.730: [INFO] OnPrimaryAccountChanged PrimaryAccountChangeEvent::Type::kSet
+2026-12-17 06:02:36.435: [INFO] Sync initialization duration: 12003ms
+2026-12-17 06:02:59.907: [INFO] BookmarksSnapshot Shutdown total=5 bar=4 other=1 mobile=0 showBar=0 showBarNTP=1

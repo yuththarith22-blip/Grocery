@@ -14,63 +14,53 @@ class GroceryScreen extends StatefulWidget {
 }
 
 class _GroceryScreenState extends State<GroceryScreen> {
-  Future<void> onCreateGrocery() async {
-    final Grocery? newGrocery = await showModalBottomSheet<Grocery>(
-      context: context,
+  // Open the form. When it closes, run the code inside .then
+  void onCreateGrocery() {
+    showModalBottomSheet<Grocery>(
       isScrollControlled: true,
-      builder: (context) => Padding(
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.of(context).viewInsets.bottom,
-        ),
-        child: const GroceryForm(),
-      ),
-    );
-
-    if (!mounted || newGrocery == null) return;
-
-    widget.groceryService.addGrocery(newGrocery);
-    setState(() {});
+      context: context,
+      builder: (context) => const GroceryForm(),
+    ).then((newGrocery) {
+      // newGrocery is null if the user cancelled
+      if (newGrocery != null) {
+        setState(() {
+          widget.groceryService.addGrocery(newGrocery);
+        });
+      }
+    });
   }
 
+  // Remove a grocery from the list
   void onRemoveGrocery(Grocery grocery) {
-    widget.groceryService.removeGrocery(grocery.id);
-    setState(() {});
-  }
-
-  Widget get content {
-    final groceries = widget.groceryService.groceries;
-
-    if (groceries.isEmpty) {
-      return const Center(child: Text('No items added yet.'));
-    }
-
-    return ListView.builder(
-      itemCount: groceries.length,
-      itemBuilder: (context, index) {
-        final grocery = groceries[index];
-
-        return Dismissible(
-          key: ValueKey(grocery.id),
-          onDismissed: (_) => onRemoveGrocery(grocery),
-          child: GroceryTile(grocery: grocery),
-        );
-      },
-    );
+    setState(() {
+      widget.groceryService.removeGrocery(grocery.id);
+    });
   }
 
   @override
   Widget build(BuildContext context) {
+    final groceries = widget.groceryService.groceries;
+
     return Scaffold(
       appBar: AppBar(
-        actions: [
-          IconButton(
-            onPressed: onCreateGrocery,
-            icon: const Icon(Icons.add),
-          ),
-        ],
         title: const Text('Your Groceries'),
+        actions: [
+          IconButton(onPressed: onCreateGrocery, icon: const Icon(Icons.add)),
+        ],
       ),
-      body: content,
+      body: groceries.isEmpty
+          ? const Center(child: Text('No items added yet.'))
+          : ListView.builder(
+              itemCount: groceries.length,
+              itemBuilder: (context, index) {
+                final grocery = groceries[index];
+                return Dismissible(
+                  key: Key(grocery.id),
+                  onDismissed: (direction) => onRemoveGrocery(grocery),
+                  child: GroceryTile(grocery: grocery),
+                );
+              },
+            ),
     );
   }
 }
